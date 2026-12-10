@@ -1,773 +1,819 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KCNX Official DEV Site</title>
-    <style>
-        :root {
-            --primary: #1e3a8a;
-            --secondary: #3b82f6;
-            --bg: #f8fafc;
-            --text: #1e293b;
-            --text-light: #64748b;
-            --white: #ffffff;
-            --border: #e2e8f0;
-            --success: #10b981;
-            --danger: #ef4444;
-        }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Netflix Antarctica</title>
+<style>
+  :root{
+    --brand:#e50914;
+    --brand-hover:#f6121d;
+    --bg:#000;
+    --panel:#141414;
+    --panel-2:#1f1f1f;
+    --text:#fff;
+    --muted:#b3b3b3;
+    --border:#2a2a2a;
+    --radius:6px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
+  /* ---------- Header ---------- */
+  header{
+    position:absolute;top:0;left:0;right:0;z-index:20;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 5%;
+  }
+  .logo{display:flex;align-items:center}
+  .logo img{height:34px;width:auto;display:block;filter:drop-shadow(0 2px 10px rgba(0,0,0,.6))}
+  .header-right{display:flex;gap:12px;align-items:center}
+  select.lang{
+    background:rgba(0,0,0,.6);color:#fff;border:1px solid #888;
+    padding:6px 10px;border-radius:4px;font-size:14px;cursor:pointer;
+  }
 
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:92vh;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:140px 5% 70px;
+    background:
+      radial-gradient(circle at 50% 15%, #2b0a0f 0%, transparent 60%),
+      linear-gradient(180deg, #000 0%, #0a0000 70%, #000 100%);
+    position:relative;overflow:hidden;
+  }
 
-        /* Header */
-        header {
-            background-color: var(--white);
-            border-bottom: 1px solid var(--border);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+  /* --- animated collage background (3 layers, looping crossfade + drift) --- */
+  .hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .bg-layer{
+    position:absolute;inset:-9%;
+    background-size:cover;background-position:center;background-repeat:no-repeat;
+    opacity:0;
+    filter:saturate(1.08) contrast(1.05);
+    will-change:opacity,transform;
+    animation:
+      bgFade 21s linear infinite,
+      bgDrift 28s ease-in-out infinite alternate;
+    animation-delay: var(--d,0s), 0s;
+  }
+  .bg-1{--d:0s;    background-image:url('https://files.catbox.moe/57ky5w.jpg')}
+  .bg-2{--d:-7s;   background-image:url('https://files.catbox.moe/09gg8a.jpg')}
+  .bg-3{--d:-14s;  background-image:url('https://files.catbox.moe/rztdfj.jpg')}
 
-        header h1 {
-            font-size: 1.5rem;
-            color: var(--primary);
-        }
+  @keyframes bgFade{
+    0%   {opacity:0}
+    10%  {opacity:.62}
+    30%  {opacity:.62}
+    40%  {opacity:0}
+    100% {opacity:0}
+  }
+  @keyframes bgDrift{
+    0%   {transform:scale(1.02) translate3d(0,0,0)}
+    100% {transform:scale(1.16) translate3d(-1.5%,-1.5%,0)}
+  }
 
-        /* Main Content */
-        main {
-            flex: 1;
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 2rem;
-            width: 100%;
-        }
+  /* darkening / vignette so the copy always stays readable */
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(120% 85% at 50% 0%, rgba(0,0,0,.55) 0%, rgba(0,0,0,.88) 72%),
+      linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.55) 45%, #000 100%);
+  }
 
-        section {
-            margin-bottom: 4rem;
-        }
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,transparent 55%, rgba(0,0,0,.92) 100%);
+    pointer-events:none;
+  }
+  .hero > *:not(.hero-bg){position:relative;z-index:2}
+  .hero h1{
+    font-size:clamp(30px,5vw,56px);font-weight:900;max-width:820px;margin-bottom:16px;letter-spacing:-.5px;
+    text-shadow:0 4px 26px rgba(0,0,0,.85);
+  }
+  .hero .sub{font-size:clamp(16px,2vw,22px);color:var(--muted);margin-bottom:10px}
+  .hero .cta{font-size:clamp(15px,1.8vw,19px);margin:20px 0 18px;color:#e6e6e6}
+  .email-row{
+    display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
+    width:100%;max-width:620px;
+  }
+  .email-row input{
+    flex:1;min-width:240px;padding:16px;font-size:16px;
+    border-radius:4px;border:1px solid #555;
+    background:rgba(0,0,0,.65);color:#fff;
+  }
+  .email-row input:focus{outline:2px solid #fff}
+  .email-row button{
+    background:var(--brand);color:#fff;border:none;
+    padding:16px 26px;font-size:18px;font-weight:700;
+    border-radius:4px;cursor:pointer;display:flex;align-items:center;gap:8px;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .email-row button:hover{background:var(--brand-hover);transform:translateY(-1px)}
+  .email-row button svg{width:20px;height:20px;stroke:#fff;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
-        h2 {
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-            color: var(--primary);
-        }
+  /* ---------- Section shell ---------- */
+  section.band{border-top:8px solid #222;padding:70px 5%}
+  .band-inner{max-width:1200px;margin:0 auto}
+  .band h2{font-size:clamp(22px,3vw,34px);font-weight:800;margin-bottom:26px}
 
-        p {
-            margin-bottom: 1rem;
-            color: var(--text-light);
-        }
+  /* ---------- Trending row ---------- */
+  .trending{display:flex;gap:14px;overflow-x:auto;padding:8px 0 18px;scroll-snap-type:x mandatory}
+  .trending::-webkit-scrollbar{height:8px}
+  .trending::-webkit-scrollbar-thumb{background:#333;border-radius:4px}
+  .trending::-webkit-scrollbar-track{background:#0b0b0b}
 
-        /* Info Section */
-        .info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            margin-top: 1.5rem;
-        }
+  .card{
+    flex:0 0 160px;height:230px;border-radius:8px;position:relative;
+    background-color:#1b1b1b;
+    background-size:300% auto;
+    background-repeat:no-repeat;
+    background-position:center;
+    scroll-snap-align:start;
+    transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    cursor:pointer;overflow:hidden;
+    border:1px solid #242424;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,0) 42%, rgba(0,0,0,.72) 100%);
+  }
+  .card:hover{
+    transform:scale(1.06);z-index:2;
+    box-shadow:0 18px 38px rgba(0,0,0,.75), 0 0 0 2px rgba(229,9,20,.55);
+    border-color:rgba(229,9,20,.6);
+  }
+  .card .rank{
+    position:absolute;bottom:2px;left:-6px;z-index:2;
+    font-size:64px;font-weight:900;color:transparent;
+    -webkit-text-stroke:3px #fff;line-height:1;
+    text-shadow:0 4px 20px rgba(0,0,0,.7);
+  }
+  .card .title{
+    position:absolute;top:10px;left:10px;right:10px;z-index:3;
+    font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
+    color:#fff;text-shadow:0 2px 10px #000;
+  }
+  .card .n-badge{
+    position:absolute;top:8px;right:8px;z-index:3;width:16px;height:16px;opacity:.85;
+  }
 
-        .info-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-        }
+  /* ---------- Feature rows ---------- */
+  .feature{
+    display:flex;align-items:center;gap:40px;flex-wrap:wrap;
+    padding:60px 0;
+  }
+  .feature:nth-child(even){flex-direction:row-reverse}
+  .feature .text{flex:1 1 320px}
+  .feature .text h3{font-size:clamp(22px,3vw,34px);font-weight:800;margin-bottom:14px}
+  .feature .text p{color:var(--muted);font-size:clamp(15px,1.6vw,18px)}
 
-        .info-card h3 {
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
+  .feature .visual{
+    position:relative;flex:1 1 320px;height:220px;border-radius:12px;overflow:hidden;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    background-image:
+      linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(10,0,3,.88) 100%),
+      var(--img);
+    background-size:cover;
+    background-position:var(--pos, center);
+    border:1px solid var(--border);
+    transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  }
+  .feature .visual:hover{
+    transform:translateY(-4px);
+    box-shadow:0 20px 44px rgba(0,0,0,.65), 0 0 0 1px rgba(229,9,20,.35);
+    border-color:rgba(229,9,20,.45);
+  }
+  .feature .visual .visual-icon{
+    width:58px;height:58px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(229,9,20,.16);
+    border:1px solid rgba(229,9,20,.45);
+    backdrop-filter:blur(2px);
+  }
+  .feature .visual .visual-icon svg{
+    width:28px;height:28px;stroke:#fff;fill:none;
+    stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .feature .visual .visual-label{
+    font-size:12px;letter-spacing:2.4px;text-transform:uppercase;
+    color:#e8e8e8;text-shadow:0 2px 10px #000;
+  }
 
-        .info-card ul {
-            list-style-type: disc;
-            padding-left: 1.5rem;
-            color: var(--text-light);
-        }
+  /* ---------- FAQ ---------- */
+  .faq-list{display:flex;flex-direction:column;gap:8px}
+  .faq-item{background:var(--panel-2);border-radius:4px;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:transparent;color:#fff;border:none;
+    padding:20px 24px;font-size:clamp(16px,1.8vw,20px);
+    cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+    transition:background .15s ease;
+  }
+  .faq-q:hover{background:#3a3a3a}
+  .faq-q .plus{
+    font-size:26px;line-height:1;transition:transform .25s ease;color:#ddd;flex:none;
+  }
+  .faq-item.open .plus{transform:rotate(45deg)}
+  .faq-a{
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+    padding:0 24px;color:var(--muted);font-size:16px;
+  }
+  .faq-item.open .faq-a{max-height:400px;padding:0 24px 20px}
 
-        /* Download Section */
-        .download-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 3rem 2rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto;
-        }
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:8px solid #222;padding:50px 5% 40px;color:#999;font-size:14px;
+  }
+  .footer-inner{max-width:1200px;margin:0 auto}
+  .footer-cols{display:flex;flex-wrap:wrap;gap:20px 60px;margin:24px 0}
+  .footer-cols ul{list-style:none}
+  .footer-cols li{margin-bottom:10px}
+  .footer-cols a{color:#999;display:inline-flex;align-items:center;gap:8px}
+  .footer-cols a:hover{text-decoration:underline}
+  .footer-cols a svg{width:13px;height:13px;stroke:#666;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .15s}
+  .footer-cols a:hover svg{stroke:var(--brand)}
+  .brand-note{color:#555;font-size:12px;margin-top:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .brand-note img{height:16px;width:auto;opacity:.55}
 
-        .checkbox-group {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 1.5rem;
-            margin: 2.5rem 0;
-            text-align: left;
-            max-width: 450px;
-            margin-left: auto;
-            margin-right: auto;
-            background: #f1f5f9;
-            padding: 1.5rem;
-            border-radius: 8px;
-        }
+  /* ---------- Dot loader ---------- */
+  .verify-overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.95);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    z-index:999;
+  }
+  .verify-overlay.hidden{display:none}
+  .verify-logo{height:44px;width:auto;margin-bottom:28px;animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:1;transform:scale(1)}}
 
-        .checkbox-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            cursor: pointer;
-            font-size: 1rem;
-        }
+  .ms-loader{width:44px;height:44px;position:relative;animation:rotate 3.5s linear infinite}
+  .ms-loader .dot{
+    position:absolute;top:0;left:50%;width:9px;height:9px;margin-left:-4.5px;
+    background:#fff;border-radius:50%;
+  }
+  @keyframes rotate{
+    30%{transform:rotate(220deg)}
+    40%{transform:rotate(450deg);opacity:1}
+    75%{transform:rotate(720deg);opacity:0}
+    100%{opacity:0;transform:rotate(0deg)}
+  }
+  .verify-text{color:#fff;margin-top:22px;font-size:16px}
 
-        .checkbox-item input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            margin-top: 0.2rem;
-            cursor: pointer;
-            accent-color: var(--primary);
-        }
+  @media (max-width:600px){
+    .email-row button{width:100%;justify-content:center}
+    .card{flex:0 0 130px;height:190px}
+    .card .rank{font-size:52px}
+    .logo img{height:26px}
+  }
 
-        .checkbox-item input[type="checkbox"]:disabled {
-            cursor: not-allowed;
-            opacity: 0.7;
-        }
-
-        .checkbox-item label {
-            cursor: pointer;
-            color: var(--text);
-            font-weight: 500;
-        }
-
-        .checkbox-item label a {
-            color: var(--secondary);
-            text-decoration: underline;
-        }
-
-        .btn-download {
-            background-color: var(--primary);
-            color: var(--white);
-            border: none;
-            padding: 1rem 3rem;
-            font-size: 1.1rem;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background-color 0.3s, transform 0.1s;
-            font-weight: 600;
-            width: 100%;
-            max-width: 300px;
-        }
-
-        .btn-download:hover:not(:disabled) {
-            background-color: #152c6b;
-            transform: translateY(-2px);
-        }
-
-        .btn-download:disabled {
-            background-color: #cbd5e1;
-            cursor: not-allowed;
-            color: #94a3b8;
-        }
-
-        /* Author Section */
-        .author-card {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .author-avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background-color: #334155;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            overflow: hidden;
-            border: 4px solid var(--white);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-
-        .author-avatar svg {
-            width: 80%;
-            height: 80%;
-            fill: #94a3b8;
-            margin-top: 20px;
-        }
-
-        .author-info h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .author-info p {
-            margin-bottom: 0.5rem;
-        }
-
-        .insta-link-container {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: #f8fafc;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            display: inline-flex;
-            border: 1px solid var(--border);
-            max-width: 100%;
-        }
-
-        .insta-link-container a {
-            color: var(--secondary);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            word-break: break-all;
-        }
-
-        .btn-copy {
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 0.25rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-light);
-            transition: color 0.2s;
-            flex-shrink: 0;
-        }
-
-        .btn-copy:hover {
-            color: var(--primary);
-        }
-
-        .btn-copy svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        /* Coming Soon */
-        .coming-soon-container {
-            position: relative;
-            display: inline-block;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            max-width: 100%;
-        }
-
-        .coming-soon-container img {
-            display: block;
-            max-width: 100%;
-            height: auto;
-            border-radius: 12px;
-        }
-
-        .ribbon {
-            position: absolute;
-            top: 25px;
-            right: -45px;
-            background: var(--danger);
-            color: white;
-            padding: 0.5rem 4rem;
-            transform: rotate(45deg);
-            font-weight: bold;
-            font-size: 1rem;
-            letter-spacing: 2px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-            z-index: 10;
-        }
-
-        /* Feedback Form */
-        .feedback-form {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            max-width: 600px;
-            margin: 0 auto;
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .form-group label {
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        .form-group input, .form-group textarea {
-            padding: 0.75rem;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-family: inherit;
-            font-size: 1rem;
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
-
-        .btn-submit {
-            background-color: var(--secondary);
-            color: var(--white);
-            border: none;
-            padding: 0.75rem;
-            border-radius: 6px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-
-        .btn-submit:hover {
-            background-color: #2563eb;
-        }
-
-        /* Marquee */
-        .marquee-section {
-            background: #f1f5f9;
-            padding: 2rem 0;
-            overflow: hidden;
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .marquee {
-            display: flex;
-            overflow: hidden;
-            user-select: none;
-            gap: 3rem;
-        }
-
-        .marquee-content {
-            display: flex;
-            gap: 3rem;
-            animation: scroll 35s linear infinite;
-            flex-shrink: 0;
-            align-items: center;
-        }
-
-        .marquee-content img {
-            width: 40px;
-            height: 40px;
-            object-fit: contain;
-            filter: grayscale(100%);
-            opacity: 0.6;
-            transition: filter 0.3s, opacity 0.3s;
-        }
-
-        .marquee-content img:hover {
-            filter: grayscale(0%);
-            opacity: 1;
-        }
-
-        @keyframes scroll {
-            from { transform: translateX(0); }
-            to { transform: translateX(calc(-100% - 3rem)); }
-        }
-
-        /* Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.6);
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-            backdrop-filter: blur(4px);
-        }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: var(--white);
-            padding: 2.5rem;
-            border-radius: 12px;
-            max-width: 600px;
-            width: 100%;
-            max-height: 80vh;
-            overflow-y: auto;
-            position: relative;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-        }
-
-        .modal-content h2 {
-            margin-top: 0;
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            background: #f1f5f9;
-            border: none;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            font-size: 1.2rem;
-            cursor: pointer;
-            color: var(--text-light);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .close-btn:hover {
-            background: #e2e8f0;
-        }
-
-        /* Toast Notification */
-        .toast {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            background: var(--success);
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transform: translateY(100px);
-            opacity: 0;
-            transition: all 0.3s;
-            z-index: 1001;
-        }
-
-        .toast.show {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        /* Footer */
-        footer {
-            background-color: #e2e8f0;
-            color: var(--text-light);
-            text-align: center;
-            padding: 2rem;
-            font-size: 0.9rem;
-            border-top: 1px solid var(--border);
-        }
-
-        footer a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-
-        /* Utility */
-        .text-center { text-align: center; }
-        .mt-2 { margin-top: 1rem; }
-        .mb-2 { margin-bottom: 1rem; }
-
-        @media (max-width: 768px) {
-            .info-grid { grid-template-columns: 1fr; }
-            .author-card { flex-direction: column; text-align: center; }
-            .insta-link-container { flex-direction: column; }
-        }
-    </style>
+  /* respect users who don't want motion */
+  @media (prefers-reduced-motion: reduce){
+    .bg-layer{animation:none;opacity:0}
+    .bg-1{opacity:.45}
+    .ms-loader,.verify-logo{animation:none}
+  }
+</style>
 </head>
 <body>
 
-    <header>
-        <h1>KCNX Official DEV Site</h1>
-    </header>
+<!-- ============ HEADER ============ -->
+<header>
+  <a class="logo" href="#" aria-label="Netflix">
+    <img src="https://files.catbox.moe/bi9wyq.svg" alt="Netflix" />
+  </a>
+  <div class="header-right">
+    <select id="langTop" class="lang" aria-label="Select language"></select>
+  </div>
+</header>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="text-center">
-            <h2>KCNX Web Operating System</h2>
-            <p>A prototype demonstration of the future of lightweight, web-based operating systems.</p>
-        </section>
+<!-- ============ HERO ============ -->
+<section class="hero">
 
-        <!-- Info Section -->
-        <section>
-            <h2>About KCNX WEB OS</h2>
-            <p><strong>Prototype Version:</strong> KCNX Web OS is a lightweight, browser-based operating system prototype. It is designed as a demo for the future of web operating systems, focusing on lightweight software contents that can run entirely within your browser without the need for heavy installations.</p>
-            
-            <div class="info-grid">
-                <div class="info-card">
-                    <h3>Advantages</h3>
-                    <ul>
-                        <li>Extremely lightweight and fast.</li>
-                        <li>Accessible from any device with a modern browser.</li>
-                        <li>Zero installation required (runs directly from an HTML file).</li>
-                        <li>Cross-platform compatibility (Windows, macOS, Linux, Android, iOS).</li>
-                    </ul>
-                </div>
-                <div class="info-card">
-                    <h3>Limitations</h3>
-                    <ul>
-                        <li>As a prototype, it is constrained by browser sandboxing.</li>
-                        <li>Local storage constraints (IndexedDB limits).</li>
-                        <li>Lacks deep hardware integration (e.g., direct low-level file system access).</li>
-                        <li>Performance depends on the host browser's JavaScript engine.</li>
-                    </ul>
-                </div>
-            </div>
+  <!-- animated movie-collage background: 3 images looping -->
+  <div class="hero-bg" aria-hidden="true">
+    <div class="bg-layer bg-1"></div>
+    <div class="bg-layer bg-2"></div>
+    <div class="bg-layer bg-3"></div>
+  </div>
 
-            <h2 style="margin-top: 3rem;">What is HTML and How Was It Made in 2026?</h2>
-            <p>HTML (HyperText Markup Language) is the standard markup language used to create documents that are displayed in a web browser. It describes the structure of a web page semantically.</p>
-            <p><strong>In 2026:</strong> HTML has evolved into a highly semantic and component-driven standard. Building a complex application like KCNX Web OS in 2026 leverages advanced modern HTML capabilities, native web components, and powerful CSS. This allows developers to create a desktop-like experience directly in the browser without the need for heavy external plugins, using modern JavaScript APIs to handle complex state, routing, and file management entirely on the client side.</p>
-        </section>
+  <h1 data-i18n="heroTitle">Unlimited films, series, and more — all in one place.</h1>
+  <p class="sub" data-i18n="heroSub">Netflix Antarctica. Stream anywhere. Cancel whenever you like.</p>
+  <p class="cta" data-i18n="heroCta">Ready to start? Enter your email to create your Netflix membership.</p>
+  <div class="email-row">
+    <input type="email" id="emailInput" data-i18n-placeholder="emailPlaceholder" placeholder="Email address" />
+    <button id="startBtn">
+      <span data-i18n="getStarted">Get Started</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</section>
 
-        <!-- Download Section -->
-        <section class="download-card" id="download">
-            <h2>Download the Source</h2>
-            <p>Get the complete, standalone HTML source code for the KCNX Web OS.</p>
-            
-            <div class="checkbox-group">
-                <div class="checkbox-item">
-                    <input type="checkbox" id="chk-fullscreen" checked disabled>
-                    <label for="chk-fullscreen">Open in full screen after download (Permanent & Locked)</label>
-                </div>
-                <div class="checkbox-item">
-                    <input type="checkbox" id="chk-privacy">
-                    <label for="chk-privacy">I accept the <a href="#" id="link-privacy">KCNX WebOS Privacy & Policy</a></label>
-                </div>
-            </div>
+<!-- ============ TRENDING ============ -->
+<section class="band">
+  <div class="band-inner">
+    <h2 data-i18n="trendingTitle">Trending Now</h2>
+    <div class="trending" id="trendingRow"></div>
+  </div>
+</section>
 
-            <button class="btn-download" id="btn-download" disabled>Download File</button>
-        </section>
+<!-- ============ FEATURES ============ -->
+<section class="band">
+  <div class="band-inner">
 
-        <!-- Author Section -->
-        <section class="author-card">
-            <div class="author-avatar">
-                <!-- Generic silhouette avatar matching the provided image style -->
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                </svg>
-            </div>
-            <div class="author-info">
-                <h3>Bhargav Pran Dihingia</h3>
-                <p>Developer & Creator</p>
-                <div class="insta-link-container">
-                    <a href="https://www.instagram.com/kcnxofficialindia?exln=MzF4XNbzg4eDJt" target="_blank" id="insta-url">https://www.instagram.com/kcnxofficialindia?exln=MzF4XNbzg4eDJt</a>
-                    <button class="btn-copy" id="btn-copy-insta" title="Copy Link">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Coming Soon Section -->
-        <section class="text-center">
-            <h2>Future Development</h2>
-            <div class="coming-soon-container">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1791599054/Gemini_Generated_Image_oknnnvoknnnvoknn.png" alt="KCNX OS Development">
-                <div class="ribbon">Coming Soon</div>
-            </div>
-        </section>
-
-        <!-- Feedback Section -->
-        <section>
-            <h2 class="text-center">Feedback & Support</h2>
-            <p class="text-center mb-2">Encountered an issue or have a suggestion for the KCNX Web OS prototype? Let us know!</p>
-            <form class="feedback-form" id="feedback-form">
-                <div class="form-group">
-                    <label for="fb-name">Name</label>
-                    <input type="text" id="fb-name" placeholder="Your Name" required>
-                </div>
-                <div class="form-group">
-                    <label for="fb-email">Email</label>
-                    <input type="email" id="fb-email" placeholder="your@email.com" required>
-                </div>
-                <div class="form-group">
-                    <label for="fb-message">Message / Issue</label>
-                    <textarea id="fb-message" placeholder="Describe your feedback or the issue you're facing..." required></textarea>
-                </div>
-                <button type="submit" class="btn-submit">Submit Feedback</button>
-            </form>
-        </section>
-
-    </main>
-
-    <!-- Marquee Section -->
-    <section class="marquee-section">
-        <div class="marquee">
-            <div class="marquee-content">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209115/instagram-svgrepo-com.svg" alt="Instagram">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209113/apple-173-svgrepo-com.svg" alt="Apple">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209113/microsoft-svgrepo-com.svg" alt="Microsoft">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209113/dropbox-158-svgrepo-com.svg" alt="Dropbox">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209113/google-chrome-svgrepo-com.svg" alt="Google">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209113/ebay-svgrepo-com.svg" alt="eBay">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209114/netflix-svgrepo-com.svg" alt="Netflix">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209113/amazon-svgrepo-com.svg" alt="Amazon">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209112/icons8-chatgpt-100.png" alt="ChatGPT">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209113/icons8-claude-100.png" alt="Claude">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209112/icons8-perplexity-ai-100.png" alt="Perplexity">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209112/icons8-deepseek-100.png" alt="DeepSeek">
-            </div>
-            <!-- Duplicate for seamless looping -->
-            <div class="marquee-content" aria-hidden="true">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209115/instagram-svgrepo-com.svg" alt="Instagram">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209113/apple-173-svgrepo-com.svg" alt="Apple">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209113/microsoft-svgrepo-com.svg" alt="Microsoft">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209113/dropbox-158-svgrepo-com.svg" alt="Dropbox">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209113/google-chrome-svgrepo-com.svg" alt="Google">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209113/ebay-svgrepo-com.svg" alt="eBay">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209114/netflix-svgrepo-com.svg" alt="Netflix">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209113/amazon-svgrepo-com.svg" alt="Amazon">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209112/icons8-chatgpt-100.png" alt="ChatGPT">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209113/icons8-claude-100.png" alt="Claude">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209112/icons8-perplexity-ai-100.png" alt="Perplexity">
-                <img src="https://res.cloudinary.com/oo0zvalp/image/upload/v1792209112/icons8-deepseek-100.png" alt="DeepSeek">
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 KCNX. All rights reserved. | <a href="https://kcnxtermsandservices.pages.dev" target="_blank">Terms & Services</a></p>
-    </footer>
-
-    <!-- Privacy Policy Modal -->
-    <div class="modal" id="privacy-modal">
-        <div class="modal-content">
-            <button class="close-btn" id="btn-close-modal">&times;</button>
-            <h2>KCNX WebOS Privacy Policy</h2>
-            <p><strong>Last Updated: 2026</strong></p>
-            <p>Your privacy is of the utmost importance. This Privacy Policy outlines how KCNX Web OS handles your data.</p>
-            <p><strong>1. Data Collection:</strong> KCNX Web OS is a purely client-side application. When you download and run the OS file, all data (such as files you upload, notes you write, and settings you change) is stored locally on your device using browser technologies like IndexedDB and localStorage. We do not collect, transmit, or store any of your personal data on external servers.</p>
-            <p><strong>2. Cookies & Tracking:</strong> We do not use tracking cookies or analytics on the OS application itself. Local storage is strictly used for functionality (e.g., remembering your wallpaper choice).</p>
-            <p><strong>3. Third-Party Integrations:</strong> The OS includes optional iframe integrations (e.g., Spotify embeds, Google Drive). If you choose to use these features, those third-party services may collect data according to their own privacy policies.</p>
-            <p><strong>4. Security:</strong> Since all data is stored locally in your browser's sandbox, the security of your data depends on your device's security. We recommend using a secure, up-to-date web browser.</p>
-            <p>By downloading and using KCNX Web OS, you acknowledge and agree to these terms.</p>
-        </div>
+    <div class="feature">
+      <div class="text">
+        <h3 data-i18n="f1Title">Enjoy on your TV</h3>
+        <p data-i18n="f1Text">Watch on smart TVs, game consoles, streaming sticks, and more.</p>
+      </div>
+      <div class="visual" style="--img:url('https://files.catbox.moe/57ky5w.jpg');--pos:30% 20%">
+        <span class="visual-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13.5" rx="2"/><path d="M8 21h8M12 17.5V21"/></svg>
+        </span>
+        <span class="visual-label">TV Preview</span>
+      </div>
     </div>
 
-    <!-- Toast Notification -->
-    <div class="toast" id="toast">Link copied to clipboard!</div>
+    <div class="feature">
+      <div class="text">
+        <h3 data-i18n="f2Title">Download and watch offline</h3>
+        <p data-i18n="f2Text">Save your favourites and watch them without an internet connection.</p>
+      </div>
+      <div class="visual" style="--img:url('https://files.catbox.moe/09gg8a.jpg');--pos:70% 40%">
+        <span class="visual-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></svg>
+        </span>
+        <span class="visual-label">Offline Preview</span>
+      </div>
+    </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // --- Modal Logic ---
-            const modal = document.getElementById('privacy-modal');
-            const linkPrivacy = document.getElementById('link-privacy');
-            const btnCloseModal = document.getElementById('btn-close-modal');
+    <div class="feature">
+      <div class="text">
+        <h3 data-i18n="f3Title">Watch everywhere</h3>
+        <p data-i18n="f3Text">Stream on your phone, tablet, laptop, and TV — no extra cost.</p>
+      </div>
+      <div class="visual" style="--img:url('https://files.catbox.moe/rztdfj.jpg');--pos:50% 60%">
+        <span class="visual-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="10" rx="1.5"/><rect x="17" y="9" width="5" height="10" rx="1"/><path d="M6 19h6"/></svg>
+        </span>
+        <span class="visual-label">Multi-device Preview</span>
+      </div>
+    </div>
 
-            linkPrivacy.addEventListener('click', (e) => {
-                e.preventDefault();
-                modal.classList.add('active');
-            });
+    <div class="feature">
+      <div class="text">
+        <h3 data-i18n="f4Title">Create profiles for children</h3>
+        <p data-i18n="f4Text">Give children their own space with family-friendly content and parental controls.</p>
+      </div>
+      <div class="visual" style="--img:url('https://files.catbox.moe/57ky5w.jpg');--pos:80% 80%">
+        <span class="visual-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01"/><path d="M8.5 14.5a4.2 4.2 0 0 0 7 0"/></svg>
+        </span>
+        <span class="visual-label">Kids Preview</span>
+      </div>
+    </div>
 
-            btnCloseModal.addEventListener('click', () => {
-                modal.classList.remove('active');
-            });
+  </div>
+</section>
 
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    modal.classList.remove('active');
-                }
-            });
+<!-- ============ FAQ ============ -->
+<section class="band">
+  <div class="band-inner">
+    <h2 data-i18n="faqTitle">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q"><span data-i18n="q1">What is Netflix?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p data-i18n="a1">This page is a personal HTML practice project. No real subscription is required and nothing is charged.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-i18n="q2">How much does it cost?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p data-i18n="a2">Nothing. This is a static demo page with no payment system and no data collection.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-i18n="q3">Where can I watch?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p data-i18n="a3">Anywhere you have a modern browser — phone, tablet, laptop, or smart TV.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-i18n="q4">How do I cancel?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p data-i18n="a4">There is nothing to cancel. Just close the page whenever you like.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-i18n="q5">Is Netflix good for kids?</span><span class="plus">+</span></button>
+        <div class="faq-a"><p data-i18n="a5">Family-friendly content and parental controls are part of the concept this layout demonstrates.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-            // --- Download Logic ---
-            const chkPrivacy = document.getElementById('chk-privacy');
-            const btnDownload = document.getElementById('btn-download');
-            
-            // The direct Cloudinary URL for the raw HTML file
-            const CLOUDINARY_URL = "https://files.catbox.moe/3m1xpt.zip";
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <select id="langBottom" class="lang" aria-label="Select language"></select>
+    </div>
+    <div class="footer-cols">
+      <ul>
+        <li><a href="#" data-i18n="lFAQ">FAQ</a></li>
+        <li><a href="#" data-i18n="lHelp">Help Centre</a></li>
+        <li><a href="#" data-i18n="lAccount">Account</a></li>
+      </ul>
+      <ul>
+        <li><a href="#" data-i18n="lTerms">Terms of Use</a></li>
+        <li><a href="#" data-i18n="lPrivacy">Privacy</a></li>
+        <li><a href="#" data-i18n="lCookies">Cookie Preferences</a></li>
+      </ul>
+      <ul>
+        <li><a href="#" data-i18n="lContact">Contact Us</a></li>
+        <li><a href="#" data-i18n="lJobs">Jobs</a></li>
+        <li><a href="#" data-i18n="lLegal">Legal Notices</a></li>
+      </ul>
+    </div>
+    <p class="brand-note">
+      <img src="https://files.catbox.moe/bi9wyq.svg" alt="" />
+      <span>Netflix Antarctica — personal HTML practice project. Netflix is a trademark of Netflix, Inc. This page is unaffiliated and not for distribution.</span>
+    </p>
+  </div>
+</footer>
 
-            // Enable/Disable download button based on privacy checkbox
-            chkPrivacy.addEventListener('change', () => {
-                btnDownload.disabled = !chkPrivacy.checked;
-            });
+<!-- ============ LOADER OVERLAY ============ -->
+<div id="verifyOverlay" class="verify-overlay hidden">
+  <img class="verify-logo" src="https://files.catbox.moe/bi9wyq.svg" alt="" />
+  <div class="ms-loader"><div class="dot"></div></div>
+  <p class="verify-text" id="verifyText">Sending verification email...</p>
+</div>
 
-            btnDownload.addEventListener('click', () => {
-                // 1. Trigger the download directly from the Cloudinary URL
-                // For raw files, Cloudinary automatically sets the Content-Disposition header to attachment
-                const a = document.createElement('a');
-                a.href = CLOUDINARY_URL;
-                a.download = 'KCNX_WebOS.html'; // Suggests a filename to the browser
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
+<script>
+/* =========================================================
+   LANGUAGE LIST — add a code here + a block in T below
+   ========================================================= */
+const LANGS = {
+  en: { name: "English" },
+  es: { name: "Español" },
+  fr: { name: "Français" },
+  de: { name: "Deutsch" },
+  hi: { name: "हिन्दी" },
+  pt: { name: "Português" },
+  ar: { name: "العربية" },
+  ja: { name: "日本語" },
+  ko: { name: "한국어" },
+  zh: { name: "中文" },
+  ru: { name: "Русский" },
+  it: { name: "Italiano" }
+};
 
-                // 2. Check if "Open in full screen" is ticked (it's locked to true)
-                const chkFullscreen = document.getElementById('chk-fullscreen');
-                if (chkFullscreen.checked) {
-                    // Open the OS in a new tab (simulating full screen launch)
-                    // We use a slight delay to ensure the download request has been initiated
-                    setTimeout(() => {
-                        window.open(CLOUDINARY_URL, '_blank');
-                    }, 500);
-                }
-            });
+const T = {
+  en: {
+    heroTitle: "Unlimited films, series, and more — all in one place.",
+    heroSub: "Netflix Antarctica. Stream anywhere. Cancel whenever you like.",
+    heroCta: "Ready to start? Enter your email to create your Netflix membership.",
+    emailPlaceholder: "Email address",
+    getStarted: "Get Started",
+    trendingTitle: "Trending Now",
+    f1Title: "Enjoy on your TV", f1Text: "Watch on smart TVs, game consoles, streaming sticks, and more.",
+    f2Title: "Download and watch offline", f2Text: "Save your favourites and watch them without an internet connection.",
+    f3Title: "Watch everywhere", f3Text: "Stream on your phone, tablet, laptop, and TV — no extra cost.",
+    f4Title: "Create profiles for children", f4Text: "Give children their own space with family-friendly content and parental controls.",
+    faqTitle: "Frequently Asked Questions",
+    q1: "What is Netflix?", a1: "This page is a personal HTML practice project. No real subscription is required and nothing is charged.",
+    q2: "How much does it cost?", a2: "Nothing. This is a static demo page with no payment system and no data collection.",
+    q3: "Where can I watch?", a3: "Anywhere you have a modern browser — phone, tablet, laptop, or smart TV.",
+    q4: "How do I cancel?", a4: "There is nothing to cancel. Just close the page whenever you like.",
+    q5: "Is Netflix good for kids?", a5: "Family-friendly content and parental controls are part of the concept this layout demonstrates.",
+    lFAQ: "FAQ", lHelp: "Help Centre", lAccount: "Account", lTerms: "Terms of Use", lPrivacy: "Privacy",
+    lCookies: "Cookie Preferences", lContact: "Contact Us", lJobs: "Jobs", lLegal: "Legal Notices",
+    loader: "Sending verification email...",
+    sent: "Demo only — no email was actually sent."
+  },
+  es: {
+    heroTitle: "Películas, series y más sin límites — todo en un solo lugar.",
+    heroSub: "Netflix Antártida. Transmite en cualquier lugar. Cancela cuando quieras.",
+    heroCta: "¿Listo para empezar? Ingresa tu correo para crear tu membresía de Netflix.",
+    emailPlaceholder: "Correo electrónico", getStarted: "Comenzar", trendingTitle: "Tendencias",
+    f1Title: "Disfruta en tu TV", f1Text: "Mira en smart TVs, consolas, dispositivos de streaming y más.",
+    f2Title: "Descarga y mira sin conexión", f2Text: "Guarda tus favoritos y míralos sin internet.",
+    f3Title: "Mira en todas partes", f3Text: "Transmite en tu teléfono, tablet, laptop y TV — sin costo extra.",
+    f4Title: "Crea perfiles para niños", f4Text: "Dales a los niños su propio espacio con contenido familiar y control parental.",
+    faqTitle: "Preguntas frecuentes",
+    q1: "¿Qué es Netflix?", a1: "Esta página es un proyecto personal de práctica en HTML. No requiere suscripción real ni cobra nada.",
+    q2: "¿Cuánto cuesta?", a2: "Nada. Es una página demo estática, sin sistema de pago ni recolección de datos.",
+    q3: "¿Dónde puedo ver?", a3: "En cualquier lugar con un navegador moderno — teléfono, tablet, laptop o TV.",
+    q4: "¿Cómo cancelo?", a4: "No hay nada que cancelar. Solo cierra la página cuando quieras.",
+    q5: "¿Netflix es bueno para niños?", a5: "El contenido familiar y el control parental son parte del concepto que muestra este diseño.",
+    lFAQ: "FAQ", lHelp: "Centro de ayuda", lAccount: "Cuenta", lTerms: "Términos de uso", lPrivacy: "Privacidad",
+    lCookies: "Preferencias de cookies", lContact: "Contáctanos", lJobs: "Empleos", lLegal: "Avisos legales",
+    loader: "Enviando correo de verificación...",
+    sent: "Solo demo — no se envió ningún correo."
+  },
+  fr: {
+    heroTitle: "Films, séries et plus encore — tout au même endroit.",
+    heroSub: "Netflix Antarctique. Regardez partout. Annulez à tout moment.",
+    heroCta: "Prêt à commencer ? Entrez votre e-mail pour créer votre abonnement Netflix.",
+    emailPlaceholder: "Adresse e-mail", getStarted: "Commencer", trendingTitle: "Tendances",
+    f1Title: "Profitez sur votre TV", f1Text: "Regardez sur smart TV, consoles, clés streaming et plus.",
+    f2Title: "Téléchargez et regardez hors ligne", f2Text: "Enregistrez vos favoris et regardez-les sans connexion.",
+    f3Title: "Regardez partout", f3Text: "Diffusez sur téléphone, tablette, ordinateur et TV — sans frais supplémentaires.",
+    f4Title: "Créez des profils pour enfants", f4Text: "Offrez aux enfants leur propre espace avec des contenus familiaux et un contrôle parental.",
+    faqTitle: "Questions fréquentes",
+    q1: "Qu'est-ce que Netflix ?", a1: "Cette page est un projet personnel d'entraînement HTML. Aucun abonnement réel et aucun paiement.",
+    q2: "Combien ça coûte ?", a2: "Rien. C'est une page démo statique, sans paiement ni collecte de données.",
+    q3: "Où puis-je regarder ?", a3: "Partout où vous avez un navigateur moderne — téléphone, tablette, ordinateur ou TV.",
+    q4: "Comment annuler ?", a4: "Il n'y a rien à annuler. Fermez simplement la page quand vous voulez.",
+    q5: "Netflix est-il adapté aux enfants ?", a5: "Contenu familial et contrôle parental font partie du concept présenté ici.",
+    lFAQ: "FAQ", lHelp: "Centre d'aide", lAccount: "Compte", lTerms: "Conditions d'utilisation", lPrivacy: "Confidentialité",
+    lCookies: "Préférences de cookies", lContact: "Contactez-nous", lJobs: "Emplois", lLegal: "Mentions légales",
+    loader: "Envoi de l'e-mail de vérification...",
+    sent: "Démo uniquement — aucun e-mail n'a été envoyé."
+  },
+  de: {
+    heroTitle: "Unbegrenzte Filme, Serien und mehr — alles an einem Ort.",
+    heroSub: "Netflix Antarktis. Streame überall. Kündige jederzeit.",
+    heroCta: "Bereit anzufangen? Gib deine E-Mail ein, um deine Netflix-Mitgliedschaft zu erstellen.",
+    emailPlaceholder: "E-Mail-Adresse", getStarted: "Loslegen", trendingTitle: "Im Trend",
+    f1Title: "Genieße auf deinem TV", f1Text: "Schau auf Smart-TVs, Konsolen, Streaming-Sticks und mehr.",
+    f2Title: "Herunterladen und offline schauen", f2Text: "Speichere deine Favoriten und schau sie ohne Internet.",
+    f3Title: "Schau überall", f3Text: "Streame auf Handy, Tablet, Laptop und TV — ohne Aufpreis.",
+    f4Title: "Erstelle Profile für Kinder", f4Text: "Gib Kindern ihren eigenen Bereich mit familienfreundlichen Inhalten und Kindersicherung.",
+    faqTitle: "Häufige Fragen",
+    q1: "Was ist Netflix?", a1: "Diese Seite ist ein privates HTML-Übungsprojekt. Kein echtes Abo und keine Zahlung.",
+    q2: "Was kostet es?", a2: "Nichts. Eine statische Demo-Seite ohne Bezahlsystem und ohne Datensammlung.",
+    q3: "Wo kann ich schauen?", a3: "Überall mit einem modernen Browser — Handy, Tablet, Laptop oder TV.",
+    q4: "Wie kündige ich?", a4: "Es gibt nichts zu kündigen. Schließe einfach die Seite, wann du willst.",
+    q5: "Ist Netflix für Kinder geeignet?", a5: "Familienfreundliche Inhalte und Kindersicherung gehören zum gezeigten Konzept.",
+    lFAQ: "FAQ", lHelp: "Hilfe-Center", lAccount: "Konto", lTerms: "Nutzungsbedingungen", lPrivacy: "Datenschutz",
+    lCookies: "Cookie-Einstellungen", lContact: "Kontakt", lJobs: "Jobs", lLegal: "Rechtliche Hinweise",
+    loader: "Bestätigungs-E-Mail wird gesendet...",
+    sent: "Nur Demo — es wurde keine E-Mail gesendet."
+  },
+  hi: {
+    heroTitle: "असीमित फ़िल्में, सीरीज़ और बहुत कुछ — सब एक जगह।",
+    heroSub: "Netflix अंटार्कटिका। कहीं भी देखें। कभी भी रद्द करें।",
+    heroCta: "शुरू करने के लिए तैयार? अपनी Netflix सदस्यता बनाने के लिए ईमेल दर्ज करें।",
+    emailPlaceholder: "ईमेल पता", getStarted: "शुरू करें", trendingTitle: "अभी ट्रेंडिंग",
+    f1Title: "अपने टीवी पर आनंद लें", f1Text: "स्मार्ट टीवी, कंसोल, स्ट्रीमिंग डिवाइस और बहुत कुछ पर देखें।",
+    f2Title: "डाउनलोड करें और ऑफ़लाइन देखें", f2Text: "अपने पसंदीदा सेव करें और बिना इंटरनेट के देखें।",
+    f3Title: "हर जगह देखें", f3Text: "फ़ोन, टैबलेट, लैपटॉप और टीवी पर स्ट्रीम करें — बिना अतिरिक्त शुल्क।",
+    f4Title: "बच्चों के लिए प्रोफ़ाइल बनाएं", f4Text: "बच्चों को उनका अपना स्थान दें, पारिवारिक सामग्री और पैरेंटल कंट्रोल के साथ।",
+    faqTitle: "अक्सर पूछे जाने वाले प्रश्न",
+    q1: "Netflix क्या है?", a1: "यह पेज एक व्यक्तिगत HTML अभ्यास प्रोजेक्ट है। कोई वास्तविक सदस्यता या शुल्क नहीं।",
+    q2: "इसकी कीमत क्या है?", a2: "कुछ नहीं। यह एक स्थिर डेमो पेज है, कोई भुगतान या डेटा संग्रह नहीं।",
+    q3: "मैं कहाँ देख सकता हूँ?", a3: "जहाँ भी आधुनिक ब्राउज़र हो — फ़ोन, टैबलेट, लैपटॉप या टीवी।",
+    q4: "मैं कैसे रद्द करूँ?", a4: "रद्द करने के लिए कुछ नहीं है। जब चाहें पेज बंद कर दें।",
+    q5: "क्या Netflix बच्चों के लिए अच्छा है?", a5: "पारिवारिक सामग्री और पैरेंटल कंट्रोल इस लेआउट के विचार का हिस्सा हैं।",
+    lFAQ: "FAQ", lHelp: "सहायता केंद्र", lAccount: "खाता", lTerms: "उपयोग की शर्तें", lPrivacy: "गोपनीयता",
+    lCookies: "कुकी प्राथमिकताएँ", lContact: "संपर्क करें", lJobs: "नौकरियाँ", lLegal: "कानूनी सूचनाएँ",
+    loader: "सत्यापन ईमेल भेजा जा रहा है...",
+    sent: "केवल डेमो — कोई ईमेल वास्तव में नहीं भेजा गया।"
+  },
+  pt: {
+    heroTitle: "Filmes, séries e muito mais — tudo em um só lugar.",
+    heroSub: "Netflix Antártida. Assista em qualquer lugar. Cancele quando quiser.",
+    heroCta: "Pronto para começar? Insira seu e-mail para criar sua assinatura Netflix.",
+    emailPlaceholder: "Endereço de e-mail", getStarted: "Começar", trendingTitle: "Em alta",
+    f1Title: "Aproveite na sua TV", f1Text: "Assista em smart TVs, consoles, dispositivos de streaming e mais.",
+    f2Title: "Baixe e assista offline", f2Text: "Salve seus favoritos e assista sem conexão com a internet.",
+    f3Title: "Assista em todos os lugares", f3Text: "Transmita no celular, tablet, laptop e TV — sem custo extra.",
+    f4Title: "Crie perfis para crianças", f4Text: "Dê às crianças seu próprio espaço com conteúdo familiar e controle parental.",
+    faqTitle: "Perguntas frequentes",
+    q1: "O que é Netflix?", a1: "Esta página é um projeto pessoal de prática em HTML. Sem assinatura real e sem cobrança.",
+    q2: "Quanto custa?", a2: "Nada. É uma página demo estática, sem pagamento e sem coleta de dados.",
+    q3: "Onde posso assistir?", a3: "Em qualquer lugar com um navegador moderno — celular, tablet, laptop ou TV.",
+    q4: "Como cancelo?", a4: "Não há nada para cancelar. Basta fechar a página quando quiser.",
+    q5: "Netflix é bom para crianças?", a5: "Conteúdo familiar e controle parental fazem parte do conceito deste layout.",
+    lFAQ: "FAQ", lHelp: "Central de Ajuda", lAccount: "Conta", lTerms: "Termos de Uso", lPrivacy: "Privacidade",
+    lCookies: "Preferências de cookies", lContact: "Fale Conosco", lJobs: "Vagas", lLegal: "Avisos legais",
+    loader: "Enviando e-mail de verificação...",
+    sent: "Apenas demo — nenhum e-mail foi enviado."
+  },
+  ar: {
+    heroTitle: "أفلام ومسلسلات وأكثر — كل ذلك في مكان واحد.",
+    heroSub: "نتفليكس أنتاركتيكا. شاهد من أي مكان. ألغِ متى شئت.",
+    heroCta: "هل أنت مستعد للبدء؟ أدخل بريدك الإلكتروني لإنشاء عضويتك في نتفليكس.",
+    emailPlaceholder: "البريد الإلكتروني", getStarted: "ابدأ الآن", trendingTitle: "الأكثر رواجًا",
+    f1Title: "استمتع على تلفازك", f1Text: "شاهد على التلفازات الذكية وأجهزة الألعاب وأجهزة البث والمزيد.",
+    f2Title: "حمّل وشاهد دون اتصال", f2Text: "احفظ مفضلاتك وشاهدها دون إنترنت.",
+    f3Title: "شاهد في كل مكان", f3Text: "بث على هاتفك وجهازك اللوحي وحاسوبك وتلفازك — دون تكلفة إضافية.",
+    f4Title: "أنشئ ملفات للأطفال", f4Text: "امنح الأطفال مساحتهم الخاصة مع محتوى عائلي ورقابة أبوية.",
+    faqTitle: "الأسئلة الشائعة",
+    q1: "ما هو نتفليكس؟", a1: "هذه الصفحة مشروع شخصي لتدريب HTML. لا اشتراك حقيقي ولا رسوم.",
+    q2: "كم يكلف؟", a2: "لا شيء. صفحة تجريبية ثابتة بلا نظام دفع أو جمع بيانات.",
+    q3: "أين يمكنني المشاهدة؟", a3: "في أي مكان لديك فيه متصفح حديث — هاتف أو جهاز لوحي أو حاسوب أو تلفاز.",
+    q4: "كيف ألغي؟", a4: "لا يوجد شيء لإلغائه. فقط أغلق الصفحة متى شئت.",
+    q5: "هل نتفليكس مناسب للأطفال؟", a5: "المحتوى العائلي والرقابة الأبوية جزء من الفكرة التي يعرضها هذا التصميم.",
+    lFAQ: "FAQ", lHelp: "مركز المساعدة", lAccount: "الحساب", lTerms: "شروط الاستخدام", lPrivacy: "الخصوصية",
+    lCookies: "تفضيلات الكوكيز", lContact: "اتصل بنا", lJobs: "الوظائف", lLegal: "إشعارات قانونية",
+    loader: "جارٍ إرسال بريد التحقق...",
+    sent: "عرض تجريبي فقط — لم يُرسل أي بريد فعليًا."
+  },
+  ja: {
+    heroTitle: "映画もシリーズも、すべてここに。",
+    heroSub: "Netflix 南極。どこでも視聴。いつでも解約可能。",
+    heroCta: "始めましょう。メールアドレスを入力してNetflixメンバーシップを作成してください。",
+    emailPlaceholder: "メールアドレス", getStarted: "はじめる", trendingTitle: "人気の作品",
+    f1Title: "テレビで楽しむ", f1Text: "スマートテレビ、ゲーム機、ストリーミングデバイスなどで視聴できます。",
+    f2Title: "ダウンロードしてオフライン視聴", f2Text: "お気に入りを保存して、インターネットなしで視聴できます。",
+    f3Title: "どこでも視聴", f3Text: "スマホ、タブレット、ノートPC、テレビで配信 — 追加料金なし。",
+    f4Title: "子供用プロフィールを作成", f4Text: "子供向けのコンテンツとペアレンタルコントロールを備えた専用スペースを提供します。",
+    faqTitle: "よくある質問",
+    q1: "Netflixとは？", a1: "このページは個人のHTML練習用プロジェクトです。実際の契約も料金もありません。",
+    q2: "料金はいくら？", a2: "無料です。支払いもデータ収集もない静的なデモページです。",
+    q3: "どこで視聴できますか？", a3: "モダンブラウザがあればどこでも — スマホ、タブレット、ノートPC、テレビ。",
+    q4: "解約はどうする？", a4: "解約するものはありません。ページを閉じてください。",
+    q5: "子供に適していますか？", a5: "ファミリー向けコンテンツとペアレンタルコントロールがこのレイアウトのコンセプトです。",
+    lFAQ: "FAQ", lHelp: "ヘルプセンター", lAccount: "アカウント", lTerms: "利用規約", lPrivacy: "プライバシー",
+    lCookies: "Cookie設定", lContact: "お問い合わせ", lJobs: "採用情報", lLegal: "法的通知",
+    loader: "確認メールを送信中...",
+    sent: "デモのみ — メールは実際には送信されていません。"
+  },
+  ko: {
+    heroTitle: "영화, 시리즈, 그리고 더 많은 것을 한곳에서.",
+    heroSub: "Netflix 남극. 어디서나 시청하세요. 언제든 해지하세요.",
+    heroCta: "시작할 준비가 되셨나요? 이메일을 입력하여 Netflix 멤버십을 만드세요.",
+    emailPlaceholder: "이메일 주소", getStarted: "시작하기", trendingTitle: "지금 인기",
+    f1Title: "TV에서 즐기세요", f1Text: "스마트 TV, 게임 콘솔, 스트리밍 기기 등에서 시청하세요.",
+    f2Title: "다운로드하여 오프라인 시청", f2Text: "즐겨찾기를 저장하고 인터넷 없이 시청하세요.",
+    f3Title: "어디서나 시청", f3Text: "휴대폰, 태블릿, 노트북, TV에서 스트리밍 — 추가 비용 없음.",
+    f4Title: "어린이 프로필 만들기", f4Text: "가족 친화적 콘텐츠와 자녀 보호 기능으로 어린이만의 공간을 제공하세요.",
+    faqTitle: "자주 묻는 질문",
+    q1: "Netflix란?", a1: "이 페이지는 개인 HTML 연습 프로젝트입니다. 실제 구독도 요금도 없습니다.",
+    q2: "비용은 얼마인가요?", a2: "무료입니다. 결제와 데이터 수집이 없는 정적 데모 페이지입니다.",
+    q3: "어디서 볼 수 있나요?", a3: "최신 브라우저가 있으면 어디서나 — 휴대폰, 태블릿, 노트북, TV.",
+    q4: "해지는 어떻게 하나요?", a4: "해지할 것이 없습니다. 원할 때 페이지를 닫으세요.",
+    q5: "어린이에게 적합한가요?", a5: "가족 친화적 콘텐츠와 자녀 보호 기능이 이 레이아웃의 콘셉트입니다.",
+    lFAQ: "FAQ", lHelp: "고객 센터", lAccount: "계정", lTerms: "이용 약관", lPrivacy: "개인정보",
+    lCookies: "쿠키 설정", lContact: "문의하기", lJobs: "채용", lLegal: "법적 고지",
+    loader: "인증 이메일을 보내는 중...",
+    sent: "데모 전용 — 실제로 이메일이 전송되지 않았습니다."
+  },
+  zh: {
+    heroTitle: "电影、剧集以及更多内容——尽在一处。",
+    heroSub: "Netflix 南极。随时随地观看。随时取消。",
+    heroCta: "准备好了吗？输入您的电子邮件以创建 Netflix 会员。",
+    emailPlaceholder: "电子邮箱", getStarted: "开始使用", trendingTitle: "热门内容",
+    f1Title: "在电视上欣赏", f1Text: "在智能电视、游戏主机、流媒体设备等上观看。",
+    f2Title: "下载并离线观看", f2Text: "保存您的最爱，无需联网即可观看。",
+    f3Title: "随处观看", f3Text: "在手机、平板、笔记本电脑和电视上播放——无需额外费用。",
+    f4Title: "为儿童创建个人资料", f4Text: "为孩子提供专属空间，包含适合家庭的内容和家长控制。",
+    faqTitle: "常见问题",
+    q1: "Netflix 是什么？", a1: "此页面是个人 HTML 练习项目。无需真实订阅，也不收取任何费用。",
+    q2: "费用是多少？", a2: "免费。这是一个静态演示页面，没有支付系统，也不收集数据。",
+    q3: "可以在哪里观看？", a3: "任何有现代浏览器的地方——手机、平板、笔记本电脑或电视。",
+    q4: "如何取消？", a4: "无需取消任何内容。随时关闭页面即可。",
+    q5: "Netflix 适合儿童吗？", a5: "适合家庭的内容和家长控制正是此布局所展示的概念。",
+    lFAQ: "FAQ", lHelp: "帮助中心", lAccount: "账户", lTerms: "使用条款", lPrivacy: "隐私",
+    lCookies: "Cookie 偏好设置", lContact: "联系我们", lJobs: "工作机会", lLegal: "法律声明",
+    loader: "正在发送验证邮件...",
+    sent: "仅演示——并未实际发送邮件。"
+  },
+  ru: {
+    heroTitle: "Фильмы, сериалы и многое другое — всё в одном месте.",
+    heroSub: "Netflix Антарктида. Смотрите где угодно. Отменяйте когда хотите.",
+    heroCta: "Готовы начать? Введите свою почту, чтобы создать членство Netflix.",
+    emailPlaceholder: "Адрес электронной почты", getStarted: "Начать", trendingTitle: "В тренде",
+    f1Title: "Смотрите на телевизоре", f1Text: "Смотрите на смарт-ТВ, консолях, стриминговых устройствах и не только.",
+    f2Title: "Скачивайте и смотрите офлайн", f2Text: "Сохраняйте избранное и смотрите без интернета.",
+    f3Title: "Смотрите везде", f3Text: "Стримите на телефоне, планшете, ноутбуке и ТВ — без доплат.",
+    f4Title: "Создавайте профили для детей", f4Text: "Дайте детям своё пространство с семейным контентом и родительским контролем.",
+    faqTitle: "Частые вопросы",
+    q1: "Что такое Netflix?", a1: "Эта страница — личный учебный HTML-проект. Реальной подписки и оплаты нет.",
+    q2: "Сколько это стоит?", a2: "Ничего. Это статическая демо-страница без оплаты и сбора данных.",
+    q3: "Где можно смотреть?", a3: "Везде, где есть современный браузер — телефон, планшет, ноутбук или ТВ.",
+    q4: "Как отменить?", a4: "Отменять нечего. Просто закройте страницу.",
+    q5: "Netflix подходит для детей?", a5: "Семейный контент и родительский контроль — часть концепции этого макета.",
+    lFAQ: "FAQ", lHelp: "Справочный центр", lAccount: "Аккаунт", lTerms: "Условия использования", lPrivacy: "Конфиденциальность",
+    lCookies: "Настройки cookie", lContact: "Связаться с нами", lJobs: "Вакансии", lLegal: "Правовая информация",
+    loader: "Отправка письма с подтверждением...",
+    sent: "Только демо — письмо на самом деле не отправлялось."
+  },
+  it: {
+    heroTitle: "Film, serie e molto altro — tutto in un unico posto.",
+    heroSub: "Netflix Antartide. Guarda ovunque. Disdici quando vuoi.",
+    heroCta: "Pronto per iniziare? Inserisci la tua email per creare l'abbonamento Netflix.",
+    emailPlaceholder: "Indirizzo email", getStarted: "Inizia", trendingTitle: "Di tendenza",
+    f1Title: "Goditi la TV", f1Text: "Guarda su smart TV, console, dispositivi di streaming e altro.",
+    f2Title: "Scarica e guarda offline", f2Text: "Salva i tuoi preferiti e guardali senza connessione.",
+    f3Title: "Guarda ovunque", f3Text: "Trasmetti su telefono, tablet, laptop e TV — senza costi extra.",
+    f4Title: "Crea profili per bambini", f4Text: "Dai ai bambini il loro spazio con contenuti per famiglie e controllo genitori.",
+    faqTitle: "Domande frequenti",
+    q1: "Cos'è Netflix?", a1: "Questa pagina è un progetto personale di pratica HTML. Nessun abbonamento reale e nessun addebito.",
+    q2: "Quanto costa?", a2: "Niente. È una pagina demo statica, senza pagamenti né raccolta dati.",
+    q3: "Dove posso guardare?", a3: "Ovunque tu abbia un browser moderno — telefono, tablet, laptop o TV.",
+    q4: "Come disdico?", a4: "Non c'è nulla da disdire. Chiudi la pagina quando vuoi.",
+    q5: "Netflix è adatto ai bambini?", a5: "Contenuti per famiglie e controllo genitori fanno parte del concept di questo layout.",
+    lFAQ: "FAQ", lHelp: "Centro assistenza", lAccount: "Account", lTerms: "Termini di utilizzo", lPrivacy: "Privacy",
+    lCookies: "Preferenze cookie", lContact: "Contattaci", lJobs: "Lavora con noi", lLegal: "Note legali",
+    loader: "Invio email di verifica...",
+    sent: "Solo demo — nessuna email è stata realmente inviata."
+  }
+};
 
-            // --- Copy Link Logic ---
-            const btnCopyInsta = document.getElementById('btn-copy-insta');
-            const instaUrl = document.getElementById('insta-url').href;
-            const toast = document.getElementById('toast');
+/* ---------- Populate language dropdowns ---------- */
+function fillSelect(sel){
+  sel.innerHTML = "";
+  Object.keys(LANGS).forEach(code=>{
+    const o = document.createElement("option");
+    o.value = code;
+    o.textContent = LANGS[code].name;
+    sel.appendChild(o);
+  });
+}
+const langTop = document.getElementById("langTop");
+const langBottom = document.getElementById("langBottom");
+fillSelect(langTop);
+fillSelect(langBottom);
 
-            btnCopyInsta.addEventListener('click', async () => {
-                try {
-                    await navigator.clipboard.writeText(instaUrl);
-                    toast.classList.add('show');
-                    setTimeout(() => {
-                        toast.classList.remove('show');
-                    }, 3000);
-                } catch (err) {
-                    alert('Failed to copy link. Please copy manually.');
-                }
-            });
+/* ---------- Apply language ---------- */
+function applyLang(code){
+  const dict = T[code] || T.en;
+  document.documentElement.lang = code;
+  document.documentElement.dir = (code === "ar") ? "rtl" : "ltr";
 
-            // --- Feedback Form Logic (Demo) ---
-            const feedbackForm = document.getElementById('feedback-form');
-            feedbackForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const submitBtn = feedbackForm.querySelector('.btn-submit');
-                const originalText = submitBtn.textContent;
-                
-                submitBtn.textContent = 'Sending...';
-                submitBtn.disabled = true;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.getAttribute("data-i18n");
+    if (dict[k] !== undefined) el.textContent = dict[k];
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{
+    const k = el.getAttribute("data-i18n-placeholder");
+    if (dict[k] !== undefined) el.placeholder = dict[k];
+  });
 
-                // Simulate an API request
-                setTimeout(() => {
-                    alert('Thank you for your feedback! (Demo only - no data sent)');
-                    feedbackForm.reset();
-                    submitBtn.textContent = originalText;
-                    submitBtn.disabled = false;
-                }, 1500);
-            });
-        });
-    </script>
+  langTop.value = code;
+  langBottom.value = code;
+  try{ localStorage.setItem("netflix-antarctica-lang", code); }catch(e){}
+}
+const saved = (function(){ try{ return localStorage.getItem("netflix-antarctica-lang") || "en"; }catch(e){ return "en"; } })();
+applyLang(saved);
+
+langTop.addEventListener("change", e => applyLang(e.target.value));
+langBottom.addEventListener("change", e => applyLang(e.target.value));
+
+/* =========================================================
+   TRENDING — poster art is cropped from the collage images
+   (no separate poster files needed)
+   ========================================================= */
+const COLLAGE = {
+  a: "https://files.catbox.moe/57ky5w.jpg",
+  b: "https://files.catbox.moe/09gg8a.jpg",
+  c: "https://files.catbox.moe/rztdfj.jpg"
+};
+
+const TRENDING = [
+  { t: "Midnight Signal", img: COLLAGE.a, pos: "0% 0%"     },
+  { t: "Quiet Harbor",    img: COLLAGE.a, pos: "50% 0%"    },
+  { t: "Neon Forest",     img: COLLAGE.a, pos: "100% 0%"   },
+  { t: "Iron Lullaby",    img: COLLAGE.b, pos: "0% 50%"    },
+  { t: "Paper Comet",     img: COLLAGE.b, pos: "50% 50%"   },
+  { t: "Golden Drift",    img: COLLAGE.b, pos: "100% 50%"  },
+  { t: "Silent Arcade",   img: COLLAGE.c, pos: "0% 100%"   },
+  { t: "Wired Sunset",    img: COLLAGE.c, pos: "50% 100%"  },
+  { t: "Velvet Static",   img: COLLAGE.c, pos: "100% 100%" },
+  { t: "Last Lighthouse", img: COLLAGE.a, pos: "25% 100%"  }
+];
+
+const N_ICON = "https://files.catbox.moe/bi9wyq.svg";
+const row = document.getElementById("trendingRow");
+
+TRENDING.forEach((item, i)=>{
+  const c = document.createElement("div");
+  c.className = "card";
+  c.style.backgroundImage = "url('" + item.img + "')";
+  c.style.backgroundPosition = item.pos;
+  c.innerHTML =
+    '<img class="n-badge" src="' + N_ICON + '" alt="" aria-hidden="true">' +
+    '<div class="title">' + item.t + '</div>' +
+    '<div class="rank">' + (i + 1) + '</div>';
+  row.appendChild(c);
+});
+
+/* ---------- FAQ accordion ---------- */
+document.querySelectorAll(".faq-q").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    btn.parentElement.classList.toggle("open");
+  });
+});
+
+/* ---------- Get Started: local only, no network ---------- */
+const startBtn = document.getElementById("startBtn");
+const emailInput = document.getElementById("emailInput");
+const overlay = document.getElementById("verifyOverlay");
+const verifyText = document.getElementById("verifyText");
+
+startBtn.addEventListener("click", ()=>{
+  const email = emailInput.value.trim();
+  const dict = T[document.documentElement.lang] || T.en;
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    alert("Please enter a valid email address.");
+    return;
+  }
+
+  verifyText.textContent = dict.loader || "Sending verification email...";
+  overlay.classList.remove("hidden");
+
+  setTimeout(()=>{
+    overlay.classList.add("hidden");
+    alert(dict.sent || "Demo only — no email was actually sent.");
+  }, 2200);
+});
+</script>
 </body>
 </html>
